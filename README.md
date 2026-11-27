@@ -1,65 +1,94 @@
-# Food Delivery Business Performance Analysis
+# Food Delivery Performance Dashboard
 
-## Small overview
+## Overview
+An interactive Excel dashboard that analyzes a food delivery platform across 6,000 orders, 500 customers, and 15 restaurants in 8 Egyptian cities. Built with Power Pivot, DAX, PivotTables, and slicers, it covers revenue and growth, the order funnel, delivery performance, customer insights, and restaurant and rider performance. The goal is to show where the business earns, where it loses orders and revenue, and how to improve delivery speed and customer value.
 
-An Excel dashboard project exploring a generated food-delivery dataset across customer behavior, order outcomes, delivery operations, restaurant performance, and revenue. The dataset is fictional practice data and does not represent a real delivery business.
-
-
-## Business questions
-
-- How much order value is delivered, cancelled, or refunded?
-- Which cities, cuisines, restaurants, and payment methods contribute to delivered sales?
-- How often are orders delivered within the stated target, and how long do deliveries take?
-- Which restaurants have higher cancellation and refund rates?
-- How do customer order activity and loyalty tiers relate to revenue?
-- Where can the delivery business improve customer experience and operating performance?
+## Business Questions
+1. How much revenue does the platform generate, and how does it change month to month?
+2. How many orders are delivered, cancelled, or refunded, and how much revenue is lost?
+3. Which cities, restaurants, and cuisine types drive the most sales?
+4. How fast are orders delivered, and how many arrive within the target time?
+5. Do vehicle types and riders affect delivery time?
+6. Who are the customers, and how much revenue does each loyalty tier bring?
+7. Which restaurants have the highest cancellation rates?
 
 ## Data
+- Source: Food delivery orders dataset (fictional company)
+- Currency: Egyptian pounds (EGP)
+- Period: 12 months of orders (January to December)
+- Scale: 6,000 orders, 500 customers, 15 restaurants, 8 cities
+- Cities: Alexandria, Aswan, Cairo, Giza, Luxor, Mansoura, Suez, Tanta
+- Order statuses: Delivered, Cancelled, Refunded
+- Payment methods: Credit Card, Cash on Delivery, Mobile Wallet
+- Loyalty tiers: Bronze, Silver, Gold, Platinum
+- Vehicle types: Bicycle, Car, Motorbike
+- Data model: a Power Pivot star schema with a fact table (fact_orders) connected to the dimension tables dim_customer, dim_restaurant, dim_rider, and Calendar
+- Analytics Engine sheet: 33 PivotTables that feed all dashboard charts and cards, controlled by slicers for month, restaurant, rider, and customer
+- DAX measures: Total Orders, Total Sales, Total Sales of Delivered Orders, Total Delivered Orders, Total Cancelled Orders, Total Refunded Orders, Total Amount of Refunds, Cancellation Rate, Refund Rate, AVG Delivery Time, % of Orders Delivered Within a Target Time, Average Order Value, Number of Customers, Orders Per Customer, and Average Rider Rating
 
-The project includes `food_delivery_analytics.xlsx`, with four tables:
+## Dashboard Pages
 
-- `fact_orders` — 6,000 orders with order date, customer, restaurant, rider, item count, order value, delivery fee, delivery time, customer rating, order status, and payment method
-- `dim_customer` — 500 customers, including city, signup date, and loyalty tier
-- `dim_restaurant` — 15 restaurants, including cuisine, city, and average cost for two
-- `dim_rider` — 80 riders, including vehicle type, join date, and rider rating
+### 1. Revenue and Growth
+KPI cards for Total Orders, Total Sales of Delivered Orders, and Average Order Value, plus revenue by payment method, sales by month, sales by cuisine type, and sales by city, with a Month slicer.
 
-The reporting workbook, `DELIVERY & BUSINESS PERFORMANCE.xlsx`, contains the Excel Data Model, supporting analysis, and five interactive dashboard pages. All data is generated for practice and demonstration.
 
-## Dashboard pages
+### 2. Order Funnel
+Delivered, cancelled, and refunded orders, total refunds, refund rate, order status breakdown, and cancellation rate by city and by restaurant, with a Month slicer.
 
-1. **Revenue & Growth** — total orders, delivered-order sales, average order value, monthly sales, sales by city and cuisine, and revenue by payment method.
-2. **Order Funnel** — delivered, cancelled, and refunded order totals and shares; total refunds; refund rate; cancellation rates by city and restaurant.
-3. **Delivery Performance** — average delivery time, share delivered within target, delivered orders, delivery time by vehicle type, and average time by rider.
-4. **Customer Insights** — customer count, orders per customer, total order value, and revenue by loyalty tier.
-5. **Restaurant & Rider Performance** — average delivery time and rider rating, restaurant average order value, and cancellation rate by restaurant.
 
-## Detailed key findings
+### 3. Delivery Performance
+Average delivery time, the percentage of orders delivered within the target time, total delivered orders, and average delivery time by vehicle type and by rider, with slicers for month, restaurant, and rider.
 
-- The dataset contains **6,000 orders**: **5,270 delivered (87.83%)**, **477 cancelled (7.95%)**, and **253 refunded (4.22%)**.
-- The Revenue & Growth page reports **2,132,701 EGP** in sales from delivered orders. The Customer Insights page reports **2,420,695 EGP** in total sales across the order data. These are different scopes; delivered-order sales are the more relevant figure for realized sales.
-- The dashboard displays an **average order value of 355.45 EGP**. This equals delivered-order sales divided by all 6,000 orders. Dividing delivered-order sales by the 5,270 delivered orders gives about **404.69 EGP per delivered order**. State which definition is intended and use it consistently.
-- Average delivery time is about **34.68 minutes**, and **55.53%** of orders are shown as delivered within the target time. The workbook does not state the target threshold.
-- Total refunds are about **102,424 EGP** across 253 refunded orders. The displayed refund rate is **4.22%** of all orders.
-- Delivered-order sales are highest in **October (about 187,943 EGP)** and lowest in **February (about 157,870 EGP)** in the monthly chart.
-- **Aswan** has the highest displayed sales by city at about **431,271 EGP**. Cairo is lowest at about **142,058 EGP**; sales alone do not show whether this reflects order volume, delivery capacity, or average order value.
-- **Italian cuisine** contributes the largest displayed cuisine share (**20.56%**) and **Healthy** the smallest (**7.09%**). The payment method shares are close: Credit Card **714,192 EGP**, Cash on Delivery **709,983 EGP**, and Mobile Wallet **708,526 EGP** in delivered-order sales.
-- **Green Bowl** has the highest displayed restaurant cancellation rate (**9.86%**); **Wok This Way** has the lowest (**5.84%**). Order counts and cancellation reasons should be reviewed before comparing or acting on these rates.
-- The rider rating average is about **4.52**. Average delivery times by vehicle type are close to **35 minutes**, with little separation in the displayed chart.
-- Bronze-tier guests account for about **48%** of the revenue shown by loyalty tier, compared with Silver **28%**, Gold **19%**, and Platinum **5%**.
 
-## Advanced recommendations
+### 4. Customer Insights
+Number of customers, total orders, orders per customer, total sales, and revenue by loyalty tier, with a customer name slicer.
 
-1. **Improve on-time delivery through a targeted operations pilot.** Only 55.53% of orders are marked within the target time, while average delivery time is about 34.68 minutes. First define the customer-facing SLA, then pilot changes to restaurant preparation handoffs, rider dispatch timing, or delivery-zone coverage in a small set of locations. Compare on-time rate, median and 90th-percentile delivery time, customer rating, and cost per completed order before expanding.
-2. **Reduce cancellations and recover at-risk orders.** Cancellation rates are highest at Green Bowl and lowest at Wok This Way in the displayed restaurant comparison. Have the higher-rate restaurants review order acceptance, item availability, and preparation capacity; offer customers substitutions when an item is unavailable. Track cancellations by reason and compare rates using order counts, then keep changes that reduce cancellations without increasing refunds or delays.
-3. **Control refund losses and improve service recovery.** The report shows 253 refunded orders and about 102,424 EGP in refunds. Record a consistent refund reason, identify recurring restaurant or delivery issues, and give support staff a clear recovery process such as replacement or credit when appropriate. Monitor refund rate and amount alongside complaint resolution time and repeat orders.
-4. **Plan promotions and capacity around demand.** February is the lowest-sales month in the displayed chart and October the highest. Test a targeted February promotion with selected restaurants, and schedule sufficient restaurant and rider capacity for October. Compare incremental delivered sales, contribution after discounts, on-time delivery, and cancellations against comparable periods; do not assume a single year's pattern will repeat.
-5. **Build repeat business among Bronze-tier customers.** Bronze accounts for the largest shown share of loyalty-tier revenue. Test a simple next-order reward or personalized offer for Bronze customers, with clear expiry and minimum-spend rules. Measure repeat-order rate, average contribution per customer, and reward cost to ensure the campaign creates incremental value.
-6. **Strengthen restaurant and city planning.** Aswan leads the displayed city sales, while Green Bowl has the highest restaurant cancellation rate. Review order volume, staffing, menu availability, delivery radius, and contribution by location before adding capacity or changing service areas. Use a limited operational pilot and compare completed orders, on-time delivery, cancellations, and contribution per order.
-7. **Use rider coaching and recognition fairly.** The overall rider rating is about 4.52, and vehicle-type averages appear similar. Recognize consistently strong service and coach riders with recurring low ratings or delivery delays only after checking their order counts, routes, and conditions. Track delivery time and customer rating together so speed improvements do not reduce service quality.
-8. **Maintain convenient payment choice.** Delivered sales are nearly evenly distributed across Credit Card, Cash on Delivery, and Mobile Wallet. Keep all three payment options available and use a controlled test before offering a payment-specific incentive. Compare completed orders, payment failure or refund rates, and transaction costs before changing payment strategy.
 
-## Tools
+### 5. Restaurant and Rider Performance
+Average delivery time, average rider rating, total orders, restaurant performance, and cancellation rate per restaurant, with restaurant and rider slicers.
 
-- Microsoft Excel
-- Excel Data Model and PivotTables
-- Generated practice dataset in `.xlsx` format
+
+## Key Findings
+
+### Overall performance
+- The platform handled 6,000 orders from 500 customers (12 orders each) with 2,420,695 EGP in total sales. Delivered orders generated 2,132,701 EGP from 5,270 deliveries, an average of about 405 EGP per delivered order.
+- About 287,994 EGP (11.9% of total sales) never became revenue because of cancelled and refunded orders.
+
+### Revenue and growth
+- Monthly sales stay in a narrow range of about 158K to 188K EGP. February is the weakest month and October the strongest, a gap of about 19%, with April, July, and December also strong at about 185K to 186K.
+- Revenue is split almost evenly across payment methods: Credit Card (714,192 EGP), Cash on Delivery (709,983 EGP), and Mobile Wallet (708,526 EGP). Each brings in about one third, and the gap between first and last is under 1%.
+- Italian (20.56%) and Asian (19.07%) cuisines lead and together account for about 40% of sales. Desserts (13.57%), Egyptian (13.34%), and Seafood (12.83%) follow, while Healthy (7.09%), Fast Food (6.96%), and Grill (6.58%) are the smallest.
+- Sales by city are uneven. Aswan is the clear leader at about 430K EGP, around 20% of delivered sales, while Cairo (about 140K) and Giza (about 155K) are the lowest. The remaining cities (Alexandria, Luxor, Mansoura, Suez, and Tanta) each earn about 270K to 290K.
+
+### Order funnel
+- 87.83% of orders are delivered (5,270), 7.95% are cancelled (477), and 4.22% are refunded (253).
+- Refunds cost 102,424 EGP, about 4.8% of delivered sales.
+- Cancellation rates differ widely by restaurant, from 5.84% at Wok This Way up to 9.86% at Green Bowl, which is 1.7 times higher. The next highest are Pasta Nova (9.19%), Burger Hub (9.14%), and Sweet Tooth (8.98%), while Cake Studio (6.00%) and Falafel Time (6.37%) are among the lowest.
+- Cancellation rates by city range from 6.00% in Cairo to 8.58% in Suez, about 43% higher, with Alexandria (8.44%) and Mansoura (8.21%) also above average.
+
+### Delivery performance
+- The average delivery time is about 35 minutes, and only 55.53% of orders arrive within the target time. That means about 44% of deliveries, roughly 2,340 orders, are late.
+- Vehicle type makes no difference. Bicycles, cars, and motorbikes all average 35 minutes, so delays likely come from preparation and dispatch, not from transport.
+- Average delivery time ranges from about 31 to 39 minutes between riders, and the average rider rating is 4.5.
+
+### Customers
+- Customers are loyal and active, with 12 orders each and about 4.8K EGP in spend per customer.
+- Revenue is concentrated in the lowest tier. Bronze brings 48% of revenue and Silver 28%, while Gold (19%) and Platinum (5%) together bring only 24%.
+
+## Recommendations
+1. Make on-time delivery the top operational priority. With only 55.53% of orders on time, set a clear target per city, track on-time rate per restaurant and rider, and use dynamic dispatch and order batching to cut delays. Since vehicle type does not affect speed, audit restaurant preparation time and dispatch time first.
+2. Reduce cancellations at the weakest restaurants. Green Bowl, Pasta Nova, Burger Hub, and Sweet Tooth cancel 9% to 10% of orders. Sync menu availability in real time, monitor preparation time, and tie partner incentives to cancellation targets, using Wok This Way and Cake Studio as benchmarks.
+3. Fix cancellations in the highest-risk cities. Suez (8.58%), Alexandria (8.44%), and Mansoura (8.21%) cancel more than Cairo (6.00%). Review rider capacity and restaurant coverage in those cities and replicate Cairo's operating practices.
+4. Cut refunds and recover lost sales. Refunds cost 102,424 EGP and 11.9% of total sales never turns into revenue. Analyze refund reasons by restaurant, improve packaging and quality checks, and send win-back offers to customers with cancelled orders.
+5. Grow Cairo and Giza. They earn about 140K and 155K EGP against about 430K in Aswan. Study why Aswan performs so well, then expand restaurant partnerships and targeted promotions in the two weaker cities.
+6. Rebalance the cuisine mix. Italian and Asian bring about 40% of sales, while Healthy, Fast Food, and Grill each bring about 7%. Add partner restaurants and run promotions in the smaller cuisines, and expand the leading ones in cities where they are underrepresented.
+7. Build a loyalty upgrade path. Bronze customers produce 48% of revenue while Platinum produces only 5%. Offer tier benefits, spend-based milestones, and targeted offers that move Bronze and Silver customers up, and track revenue per customer by tier.
+8. Plan for seasonality. Run campaigns and discounts in February, when sales fall about 19% below October, and increase rider capacity in peak months.
+9. Encourage digital payments. All three payment methods perform equally, so offer small incentives for Mobile Wallet and Credit Card to reduce cash-handling effort and speed up refunds.
+10. Introduce rider performance management. Delivery times vary from 31 to 39 minutes across riders, so reward the fastest and best-rated riders, coach those at the slow end, and add a rider ranking by rating and delivery time to the dashboard.
+
+## Tools Used
+- Microsoft Excel (PivotTables, PivotCharts, slicers, dashboard design)
+- Power Pivot (data model and relationships)
+- DAX (measures)
+- Power Query (data cleaning and transformation)
