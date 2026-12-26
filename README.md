@@ -31,22 +31,27 @@ An interactive Excel dashboard that analyzes a food delivery platform across 6,0
 ### 1. Revenue and Growth
 KPI cards for Total Orders, Total Sales of Delivered Orders, and Average Order Value, plus revenue by payment method, sales by month, sales by cuisine type, and sales by city, with a Month slicer.
 
+![Revenue and Growth](images/Revenue_&_Growth_Page.png)
 
 ### 2. Order Funnel
 Delivered, cancelled, and refunded orders, total refunds, refund rate, order status breakdown, and cancellation rate by city and by restaurant, with a Month slicer.
 
+![Order Funnel](images/Order_Funnel_Page.png)
 
 ### 3. Delivery Performance
 Average delivery time, the percentage of orders delivered within the target time, total delivered orders, and average delivery time by vehicle type and by rider, with slicers for month, restaurant, and rider.
 
+![Delivery Performance](images/Delivery_Performance_Page.png)
 
 ### 4. Customer Insights
 Number of customers, total orders, orders per customer, total sales, and revenue by loyalty tier, with a customer name slicer.
 
+![Customer Insights](images/Customer_Insights_Page.png)
 
 ### 5. Restaurant and Rider Performance
 Average delivery time, average rider rating, total orders, restaurant performance, and cancellation rate per restaurant, with restaurant and rider slicers.
 
+![Restaurant and Rider Performance](images/Restaurant_&_Rider_Performance_Page.png)
 
 ## Key Findings
 
